@@ -1,115 +1,89 @@
-<!doctype html>
-<html lang="ko">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Indiana Cave Run: Knapsack Quest</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <div id="bg-overlay"></div>
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome to Firebase Hosting</title>
 
-  <header class="app-header" role="banner">
-    <h1>Indiana Cave Run: <span class="sub">Knapsack Quest</span></h1>
-    <nav class="top-nav">
-      <button class="ghost" data-nav="screen-1">처음</button>
-      <button class="ghost" data-nav="screen-2">가방 담기</button>
-      <button class="ghost" data-nav="screen-3">결과</button>
-      <button id="btn-bgm" class="ghost">BGM 켜기</button>
-    </nav>
-  </header>
+    <!-- update the version number as needed -->
+    <script defer src="/__/firebase/12.2.1/firebase-app-compat.js"></script>
+    <!-- include only the Firebase features as you need -->
+    <script defer src="/__/firebase/12.2.1/firebase-auth-compat.js"></script>
+    <script defer src="/__/firebase/12.2.1/firebase-database-compat.js"></script>
+    <script defer src="/__/firebase/12.2.1/firebase-firestore-compat.js"></script>
+    <script defer src="/__/firebase/12.2.1/firebase-functions-compat.js"></script>
+    <script defer src="/__/firebase/12.2.1/firebase-messaging-compat.js"></script>
+    <script defer src="/__/firebase/12.2.1/firebase-storage-compat.js"></script>
+    <script defer src="/__/firebase/12.2.1/firebase-analytics-compat.js"></script>
+    <script defer src="/__/firebase/12.2.1/firebase-remote-config-compat.js"></script>
+    <script defer src="/__/firebase/12.2.1/firebase-performance-compat.js"></script>
+    <!-- 
+      initialize the SDK after all desired features are loaded, set useEmulator to false
+      to avoid connecting the SDK to running emulators.
+    -->
+    <script defer src="/__/firebase/init.js?useEmulator=true"></script>
 
-  <!-- Screen 1: 초기 화면 -->
-  <section id="screen-1" class="screen active" role="region" aria-label="초기 화면">
-    <div class="hero">
-      <h2>아마존 동굴에서 보물을 수집하라!</h2>
-      <p>배낭 한계는 <strong>49kg</strong>. 제한 시간 <strong>2분</strong> 동안 가장 가치가 높은 조합으로 채워보세요.</p>
-      <div class="cta">
-        <button id="btn-start" class="primary big">시작하기</button>
-      </div>
-      <details class="help">
-        <summary>도움말 보기</summary>
-        <ol>
-          <li>“시작하기” → 타이머 시작</li>
-          <li>보물 카드를 눌러 담기(무게 초과 시 담기 불가)</li>
-          <li>“자동 최적화”로 이론상 최적 조합을 계산할 수 있음</li>
-          <li>시간이 끝나면 결과 화면에서 점수를 확인하고 리더보드 등록</li>
-        </ol>
-      </details>
+    <style media="screen">
+      body { background: #ECEFF1; color: rgba(0,0,0,0.87); font-family: Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; }
+      #message { background: white; max-width: 360px; margin: 100px auto 16px; padding: 32px 24px; border-radius: 3px; }
+      #message h2 { color: #ffa100; font-weight: bold; font-size: 16px; margin: 0 0 8px; }
+      #message h1 { font-size: 22px; font-weight: 300; color: rgba(0,0,0,0.6); margin: 0 0 16px;}
+      #message p { line-height: 140%; margin: 16px 0 24px; font-size: 14px; }
+      #message a { display: block; text-align: center; background: #039be5; text-transform: uppercase; text-decoration: none; color: white; padding: 16px; border-radius: 4px; }
+      #message, #message a { box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); }
+      #load { color: rgba(0,0,0,0.4); text-align: center; font-size: 13px; }
+      @media (max-width: 600px) {
+        body, #message { margin-top: 0; background: white; box-shadow: none; }
+        body { border-top: 16px solid #ffa100; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="message">
+      <h2>Welcome</h2>
+      <h1>Firebase Hosting Setup Complete</h1>
+      <p>You're seeing this because you've successfully setup Firebase Hosting. Now it's time to go build something extraordinary!</p>
+      <a target="_blank" href="https://firebase.google.com/docs/hosting/">Open Hosting Documentation</a>
     </div>
-  </section>
+    <p id="load">Firebase SDK Loading&hellip;</p>
 
-  <!-- Screen 2: 가방 담기 -->
-  <section id="screen-2" class="screen" role="region" aria-label="보물 담기 화면">
-    <div class="layout">
-      <section class="left">
-        <div id="item-grid" class="grid" aria-label="보물 목록" role="list"></div>
-      </section>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const loadEl = document.querySelector('#load');
+        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
+        // // The Firebase SDK is initialized and available here!
+        //
+        // firebase.auth().onAuthStateChanged(user => { });
+        // firebase.database().ref('/path/to/ref').on('value', snapshot => { });
+        // firebase.firestore().doc('/foo/bar').get().then(() => { });
+        // firebase.functions().httpsCallable('yourFunction')().then(() => { });
+        // firebase.messaging().requestPermission().then(() => { });
+        // firebase.storage().ref('/path/to/ref').getDownloadURL().then(() => { });
+        // firebase.analytics(); // call to activate
+        // firebase.analytics().logEvent('tutorial_completed');
+        // firebase.performance(); // call to activate
+        //
+        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
 
-      <aside class="right">
-        <div class="panel stats" aria-live="polite">
-          <h2>현황</h2>
-          <div class="row"><span>제한 무게</span><strong><span id="capacity">49</span> kg</strong></div>
-          <div class="row"><span>선택 무게</span><strong><span id="weight">0</span> kg</strong></div>
-          <div class="row"><span>남은 무게</span><strong><span id="remain">49</span> kg</strong></div>
-          <div class="row"><span>총 가치</span><strong><span id="value">0</span> pts</strong></div>
-          <div class="row timer"><span>남은 시간</span><strong><span id="timer">02:00</span></strong></div>
-        </div>
-
-        <div class="panel actions">
-          <button id="btn-opt" class="accent">자동 최적화</button>
-          <button id="btn-autofill" class="ghost">자동 선택</button>
-          <button id="btn-finish" class="primary">종료하고 결과 보기</button>
-          <button id="btn-reset" class="ghost" disabled>선택 초기화</button>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- Screen 3: 결과 화면 -->
-  <section id="screen-3" class="screen" role="region" aria-label="결과 화면">
-    <div class="result-wrap">
-      <h2>결과</h2>
-      <div class="result-cards">
-        <div class="card">
-          <div class="label">내 점수</div>
-          <div class="value" id="final-value">0</div>
-        </div>
-        <div class="card">
-          <div class="label">최적 이론 점수</div>
-          <div class="value" id="optimal-value">0</div>
-        </div>
-        <div class="card">
-          <div class="label">총 무게</div>
-          <div class="value"><span id="final-weight">0</span> kg</div>
-        </div>
-      </div>
-
-      <div class="submit-area">
-        <label>닉네임
-          <input id="player-name" maxlength="24" placeholder="예: 동현" />
-        </label>
-        <button id="btn-submit-score" class="primary">리더보드 등록</button>
-        <button id="btn-retry" class="ghost">다시 하기</button>
-      </div>
-
-      <div class="panel leaderboard">
-        <h3>리더보드 Top 10</h3>
-        <table id="board">
-          <thead><tr><th>순위</th><th>이름</th><th>점수</th><th>시간</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <audio id="bgm" loop preload="auto">
-    <source src="assets/music/background_music.mp3" type="audio/mpeg">
-  </audio>
-
-  <!-- Firebase config(여기에 본인 값 붙여넣기) -->
-  <script type="module" src="./firebase-config.js"></script>
-  <!-- App -->
-  <script type="module" src="app.js"></script>
-</body>
+        try {
+          let app = firebase.app();
+          let features = [
+            'auth', 
+            'database', 
+            'firestore',
+            'functions',
+            'messaging', 
+            'storage', 
+            'analytics', 
+            'remoteConfig',
+            'performance',
+          ].filter(feature => typeof app[feature] === 'function');
+          loadEl.textContent = `Firebase SDK loaded with ${features.join(', ')}`;
+        } catch (e) {
+          console.error(e);
+          loadEl.textContent = 'Error loading the Firebase SDK, check the console.';
+        }
+      });
+    </script>
+  </body>
 </html>
