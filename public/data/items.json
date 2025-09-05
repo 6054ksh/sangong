@@ -1,0 +1,86 @@
+[
+  {
+    "id": "it01",
+    "name": "황금 단검",
+    "weight": 10,
+    "value": 5000,
+    "image": "assets/items/golden_dagger.png"
+  },
+  {
+    "id": "it02",
+    "name": "금화 주머니",
+    "weight": 8,
+    "value": 3000,
+    "image": "assets/items/coins_pouch.png"
+  },
+  {
+    "id": "it03",
+    "name": "보석 왕관",
+    "weight": 13,
+    "value": 7000,
+    "image": "assets/items/gem_crown.png"
+  },
+  {
+    "id": "it04",
+    "name": "은잔 세트",
+    "weight": 6,
+    "value": 2000,
+    "image": "assets/items/silver_goblet.png"
+  },
+  {
+    "id": "it05",
+    "name": "옥 목걸이",
+    "weight": 7,
+    "value": 4000,
+    "image": "assets/items/jade_necklace.png"
+  },
+  {
+    "id": "it06",
+    "name": "고대 지도",
+    "weight": 3,
+    "value": 1500,
+    "image": "assets/items/ancient_map.png"
+  },
+  {
+    "id": "it07",
+    "name": "루비 반지",
+    "weight": 4,
+    "value": 2500,
+    "image": "assets/items/ruby_ring.png"
+  },
+  {
+    "id": "it08",
+    "name": "에메랄드 브로치",
+    "weight": 5,
+    "value": 2800,
+    "image": "assets/items/emerald_brooch.png"
+  },
+  {
+    "id": "it09",
+    "name": "석상 미니어처",
+    "weight": 6,
+    "value": 1200,
+    "image": "assets/items/idol_mini.png"
+  },
+  {
+    "id": "it10",
+    "name": "푸른 토템",
+    "weight": 9,
+    "value": 3200,
+    "image": "assets/items/blue_totem.png"
+  },
+  {
+    "id": "it11",
+    "name": "은화 상자",
+    "weight": 11,
+    "value": 3600,
+    "image": "assets/items/silver_chest.png"
+  },
+  {
+    "id": "it12",
+    "name": "사파이어 패널",
+    "weight": 12,
+    "value": 4300,
+    "image": "assets/items/sapphire_panel.png"
+  }
+]
